@@ -1,22 +1,25 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { environment} from "../../environments/environment";
+import { EnvironmentConfigService } from './enviroment-config.service';
+
 
 export type Product = {
-  id: string;
-  title: string;
-  image: string;
-  price: string;
-  description: string;
+ id: string;
+ title: string;
+ image: string;
+ price: string;
 }
 
+
 @Injectable({
-  providedIn: 'root'
+ providedIn: 'root'
 })
 export class ProductsService {
 
 
-  private http = inject(HttpClient)
-  public products$ = this.http.get<Product[]>(environment.api);
-  public productById = (id: string) => this.http.get<Product>(`${environment.api}/${id}`);
+ private http = inject(HttpClient)
+ private environmentConfigService = inject(EnvironmentConfigService)
+ private apiUrl = this.environmentConfigService.get('API_URL');
+ public products$ = this.http.get<Product[]>(this.apiUrl);
+ public productById = (id: string) => this.http.get<Product>(`${this.apiUrl}/${id}`);
 }
